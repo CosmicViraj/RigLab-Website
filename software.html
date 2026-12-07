@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Detailed RigLab software overview: PC components, compatibility rules, guided assembly, POST simulation, learning lessons, quizzes, exports and system requirements.">
+<meta name="theme-color" content="#0b0e12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RigLab">
+<meta property="og:title" content="Software Overview | RigLab">
+<meta property="og:description" content="Detailed RigLab software overview: PC components, compatibility rules, guided assembly, POST simulation, learning lessons, quizzes, exports and system requirements.">
+<link rel="canonical" href="https://cosmicviraj.github.io/RigLab-Website/software.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<title>Software Overview | RigLab</title>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span><b>●</b> Free &amp; open source · MIT License</span><span>Windows · macOS · Linux</span></div></div>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="38" height="38"><span>RIGLAB<small>hardware learning studio</small></span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav class="nav-links" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="software.html" aria-current="page">Software</a><a href="dashboard.html">Dashboard</a><a href="documentation.html">Docs</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+<a class="nav-cta" href="https://github.com/CosmicViraj/RigLab/releases" target="_blank" rel="noopener noreferrer">Download ↓</a>
+</div></header>
+
+<main><section class="page-hero"><div class="wrap"><div class="breadcrumbs"><a href="index.html">Home</a> / Software</div><div class="eyebrow">Product overview</div><h1>RigLab software</h1><p>A desktop PC hardware learning and assembly studio. Explore the component catalogue, assemble a configuration visually, review compatibility and learn the reasoning behind each installation decision.</p><div class="actions"><a class="button" href="https://github.com/CosmicViraj/RigLab/releases" target="_blank" rel="noopener noreferrer">Downloads and releases ↗</a><a class="button secondary" href="documentation.html">Installation guide</a></div></div></section>
+<section class="section"><div class="wrap"><div class="stat-row"><div class="stat"><strong>38</strong><span>catalogue components</span></div><div class="stat"><strong>8</strong><span>hardware categories</span></div><div class="stat"><strong>12</strong><span>guided assembly steps</span></div><div class="stat"><strong>15</strong><span>quiz questions</span></div></div>
+<div class="prose"><h2>Product purpose</h2><p>Building a computer requires more than choosing individually capable parts. A CPU must match the motherboard socket, memory must match the supported generation, a case must accommodate the board and graphics card, and the power supply must be suitable for the system load. RigLab brings these relationships into one interactive desktop application.</p><p>The simulator is designed for education and configuration practice. Its rules are intentionally simplified to make key concepts easier to understand. It should not be treated as a complete substitute for manufacturer documentation or professional compatibility tools.</p>
+<h2>Core capabilities</h2><h3>1. Parts library and build workspace</h3><p>Browse 38 components across eight categories: cases, motherboards, CPUs, coolers, memory, graphics cards, storage and power supplies. Select a component from the library and install it into a compatible slot on the visual workspace. Installation can be performed by clicking a highlighted slot or dragging the selected part onto the board.</p><p>When a part is selected, compatible targets are highlighted. Incompatible placements are rejected with an explanation, helping users understand the underlying rule instead of simply receiving a pass/fail result.</p>
+<h3>2. Compatibility validation</h3><p>RigLab checks CPU socket matching, memory generation, motherboard and case form factors, cooler socket support, cooler height, radiator size, graphics card length, PSU format and installation dependencies. Additional advisory checks cover dual-channel memory placement, mixed memory modules, cooling capacity, estimated PSU load, recommended GPU power and display output.</p>
+<h3>3. Guided assembly</h3><p>A 12-step walkthrough introduces a recommended assembly order. The guide highlights the next target area and provides instructions and tips. This is useful for learners who are unfamiliar with the order in which components are normally installed.</p>
+<h3>4. Power-on and diagnostics</h3><p>The Power On action evaluates whether the current configuration meets the simulator's boot prerequisites. A valid build proceeds to an animated power-on and POST-style screen. An incomplete build produces diagnostics explaining missing requirements and the likely real-world consequence, such as missing memory or inadequate CPU cooling.</p>
+<h3>5. Learning library and quiz</h3><p>The Learn area provides lessons for each component category, including its purpose, key terminology, selection considerations and common mistakes. A glossary introduces 18 hardware terms. The quiz presents 15 multiple-choice questions in random order, gives immediate feedback and explains the correct answer.</p>
+<h3>6. Build management and export</h3><p>Users can save and reopen configurations in RigLab's JSON-based .rig.json format, export a PNG image of the workspace and export a parts list. Editing tools include undo, redo, zoom, removal and context-menu actions.</p>
+<h2>Compatibility model</h2><div class="table-wrap"><table><thead><tr><th>Check</th><th>Behaviour</th><th>Example</th></tr></thead><tbody>
+<tr><td>CPU socket</td><td>Blocking</td><td>CPU socket must match the board socket.</td></tr><tr><td>Memory generation</td><td>Blocking</td><td>DDR4 and DDR5 are not interchangeable.</td></tr><tr><td>Board form factor</td><td>Blocking</td><td>Case must support ATX, mATX or ITX board size.</td></tr><tr><td>Cooler and case clearance</td><td>Blocking</td><td>Cooler height and radiator size must fit.</td></tr><tr><td>Graphics card clearance</td><td>Blocking</td><td>GPU length must not exceed case limits.</td></tr><tr><td>Power supply load</td><td>Advisory</td><td>Warnings appear above the model's load thresholds.</td></tr><tr><td>Memory channel placement</td><td>Advisory</td><td>Two modules should use separate channels.</td></tr></tbody></table></div>
+<h2>Power estimate</h2><p>The current simplified estimate adds CPU heat output, graphics card board power, 35 W for the motherboard, 4 W per memory module, 6 W per storage drive and 15 W for cooling. The suggested PSU capacity is calculated by applying a 1.4 multiplier and rounding up to the nearest 50 W. These values are educational approximations, not measured power consumption.</p>
+<h2>System requirements</h2><ul><li>Python 3.10 or newer when running from source.</li><li>Pillow, installed through the supplied requirements file.</li><li>Tkinter, normally included with Python on Windows and macOS; Linux users may need to install the system Tkinter package.</li><li>For the packaged Windows executable, Python is not required on the target machine.</li></ul>
+<h2>Technology and architecture</h2><p>RigLab is built with Python and Tkinter. The project separates the component catalogue and learning content (<code>parts_data.py</code>), compatibility and power logic (<code>engine.py</code>), visual rendering (<code>drawing.py</code>) and desktop interface (<code>rig_lab.py</code>). This separation keeps the core rules independent from the graphical interface.</p>
+<div class="callout">RigLab is an educational simulator. Component specifications, compatibility rules and prices may be simplified or approximate. Always verify exact compatibility and requirements with manufacturers before buying or installing hardware.</div>
+</div></div></section></main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="38" height="38"><span>RIGLAB<small>hardware learning studio</small></span></a><p>Learn how a PC fits together by building one on screen first. Compatibility checks, guided assembly and quizzes in one desktop app.</p><p>Maintained by <a href="https://github.com/CosmicViraj" target="_blank" rel="noopener noreferrer">CosmicViraj</a>.</p></div>
+<div><h4>Product</h4><div class="footer-links"><a href="software.html">Software overview</a><a href="dashboard.html">Project dashboard</a><a href="documentation.html">Documentation</a><a href="changelog.html">Changelog</a></div></div>
+<div><h4>Resources</h4><div class="footer-links"><a href="blog.html">Blog article</a><a href="https://github.com/CosmicViraj/RigLab" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://github.com/CosmicViraj/RigLab/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a><a href="contact.html">Contact</a></div></div>
+<div><h4>Policies</h4><div class="footer-links"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="disclaimer.html">Disclaimer</a><a href="license.html">License</a><a href="https://www.instagram.com/riglab.simulator/" target="_blank" rel="noopener noreferrer">@riglab.simulator ↗</a></div></div>
+</div><div class="copyright"><span>© <span data-year>2026</span> RigLab. All rights reserved.</span><span>Built for learning. Verify specs before you buy.</span></div>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body></html>

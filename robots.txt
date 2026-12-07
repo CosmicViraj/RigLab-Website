@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cosmicviraj.github.io/RigLab-Website/sitemap.xml
